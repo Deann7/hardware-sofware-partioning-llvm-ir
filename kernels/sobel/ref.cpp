@@ -1,4 +1,4 @@
-// Software reference (identical to Percobaan1/sobel.cpp, loop labels added).
+// Software reference (Sobel of the earlier manuscript, loop labels added).
 // Input to the LLVM partitioning pass and top function of the monolithic HLS baseline.
 void sobel_codesign_filter(unsigned char input[64][64], unsigned char output[64][64]) {
     int gx_mask[3][3] = {{-1, 0, 1}, {-2, 0, 2}, {-1, 0, 1}};

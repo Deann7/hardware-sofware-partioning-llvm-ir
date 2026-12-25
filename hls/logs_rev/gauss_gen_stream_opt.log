@@ -1,0 +1,311 @@
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source E:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running 'E:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
+INFO: [HLS 200-10] For user 'user' on host 'host' (Windows NT_amd64 version 6.2) on Wed Dec 23 16:51:52 +0700 2026
+INFO: [HLS 200-10] In directory 'E:/hwsw_work'
+INFO: [HLS 200-2053] The vitis_hls executable is being deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'D:/Ayah/Percobaan4-RevisiReviewer/hls/run_rev.tcl'
+INFO: [HLS 200-1510] Running: open_project -reset gauss_gen_stream_opt 
+INFO: [HLS 200-10] Creating and opening project 'E:/hwsw_work/gauss_gen_stream_opt'.
+INFO: [HLS 200-1510] Running: set_top gauss_stream 
+INFO: [HLS 200-1510] Running: add_files D:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt/gen/stream.cpp -cflags -ID:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt -ID:/Ayah/Percobaan4-RevisiReviewer/common 
+INFO: [HLS 200-10] Adding design file 'D:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt/gen/stream.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb D:/Ayah/Percobaan4-RevisiReviewer/common/tb_size.cpp -cflags -ID:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt -ID:/Ayah/Percobaan4-RevisiReviewer/common -DNW=64 -DNH=64 -DNIMG=3 
+INFO: [HLS 200-10] Adding test bench file 'D:/Ayah/Percobaan4-RevisiReviewer/common/tb_size.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset solution1 -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening solution 'E:/hwsw_work/gauss_gen_stream_opt/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xc7z020clg484-1 
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg484-1'
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling D:/Ayah/Percobaan4-RevisiReviewer/common/tb_size.cpp in debug mode
+   Compiling D:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt/gen/stream.cpp in debug mode
+   Generating csim.exe
+In file included from E:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:150:0,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/hls_half_fpo.h:19,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/hls_half.h:26,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_private.h:52,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/ap_axi_sdata.h:15,
+                 from D:/Ayah/Percobaan4-RevisiReviewer/common/tb_size.cpp:5:
+E:/Xilinx/Vitis_HLS/2023.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
+ #define __GMP_LIBGMP_DLL  0
+ 
+In file included from E:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140:0,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/hls_half_fpo.h:19,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/hls_half.h:26,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_private.h:52,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/ap_axi_sdata.h:15,
+                 from D:/Ayah/Percobaan4-RevisiReviewer/common/tb_size.cpp:5:
+E:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:142:0: note: this is the location of the previous definition
+ #define __GMP_LIBGMP_DLL 1
+ 
+In file included from E:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:150:0,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/hls_half_fpo.h:19,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/hls_half.h:26,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_private.h:52,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
+                 from D:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt/gen/stream.cpp:4:
+E:/Xilinx/Vitis_HLS/2023.2/include/gmp.h:58:0: warning: "__GMP_LIBGMP_DLL" redefined
+ #define __GMP_LIBGMP_DLL  0
+ 
+In file included from E:/Xilinx/Vitis_HLS/2023.2/include/hls_fpo.h:140:0,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/hls_half_fpo.h:19,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/hls_half.h:26,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_private.h:52,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/etc/ap_common.h:666,
+                 from E:/Xilinx/Vitis_HLS/2023.2/include/ap_int.h:10,
+                 from D:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt/gen/stream.cpp:4:
+E:/Xilinx/Vitis_HLS/2023.2/include/floating_point_v7_1_bitacc_cmodel.h:142:0: note: this is the location of the previous definition
+ #define __GMP_LIBGMP_DLL 1
+ 
+image 0: 0 mismatches
+image 1: 0 mismatches
+image 2: 0 mismatches
+TEST PASSED (bit-exact vs software reference)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 4096
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 12.958 seconds; current allocated memory: 0.988 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.268 seconds; current allocated memory: 148.879 MB.
+INFO: [HLS 200-10] Analyzing design file 'D:/Ayah/Percobaan4-RevisiReviewer/kernels_var/gauss_opt/gen/stream.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 9.265 seconds; current allocated memory: 151.684 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 2,366 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 260 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 208 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 194 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 194 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 200 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 182 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 182 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 182 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 216 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 212 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 210 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 185 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 185 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 174 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 174 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: E:/hwsw_work/gauss_gen_stream_opt/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-131] Inlining function 'kop(unsigned char (*) [3])' into 'gauss_stream(hls::stream<hls::axis<ap_uint<8>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&, hls::stream<hls::axis<ap_uint<8>, 0ul, 0ul, 0ul, (unsigned char)56, false>, 0>&)' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:49:98)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_40_3' is marked as complete unroll implied by the pipeline pragma (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:40:34)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_35_1' is marked as complete unroll implied by the pipeline pragma (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:35:34)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_37_2' is marked as complete unroll implied by the pipeline pragma (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:37:34)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_42_4' is marked as complete unroll implied by the pipeline pragma (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:42:30)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_43_5' is marked as complete unroll implied by the pipeline pragma (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:43:34)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_40_3' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:40:34) in function 'gauss_stream' completely with a factor of 3 (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:16:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_35_1' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:35:34) in function 'gauss_stream' completely with a factor of 2 (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:16:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_37_2' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:37:34) in function 'gauss_stream' completely with a factor of 1 (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:16:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_42_4' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:42:30) in function 'gauss_stream' completely with a factor of 3 (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:16:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_43_5' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:43:34) in function 'gauss_stream' completely with a factor of 2 (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:16:0)
+INFO: [HLS 214-248] Applying array_partition to 'lb': Complete partitioning on dimension 1. (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:20:16)
+INFO: [HLS 214-248] Applying array_partition to 'colv': Complete partitioning on dimension 1. (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:30:16)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 10.703 seconds; current allocated memory: 153.285 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.002 seconds; current allocated memory: 153.285 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.122 seconds; current allocated memory: 158.688 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.093 seconds; current allocated memory: 160.328 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:47:21) to (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:56:13) in function 'gauss_stream'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'gauss_stream' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:16:9)...8 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.229 seconds; current allocated memory: 182.809 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'ROW'(D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:26:5) and 'COL'(D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:28:9) in function 'gauss_stream' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'ROW' (D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:26:5) in function 'gauss_stream'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 0.19 seconds; current allocated memory: 182.812 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'gauss_stream' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gauss_stream' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'ROW_COL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'ROW_COL'
+WARNING: [HLS 200-871] Estimated clock period (8.277 ns) exceeds the target (target clock period: 10.000 ns, clock uncertainty: 2.700 ns, effective delay budget: 7.300 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'gauss_stream' consists of the following:
+	'store' operation 0 bit ('c_write_ln28', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:28) of constant 0 on local variable 'c', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:28 [36]  (1.588 ns)
+	'load' operation 7 bit ('c_load', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:28) on local variable 'c', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:28 [47]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln28', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:28) [51]  (1.870 ns)
+	'select' operation 7 bit ('select_ln26', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:26) [52]  (0.993 ns)
+	'add' operation 7 bit ('add_ln47', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:47) [90]  (1.870 ns)
+	'icmp' operation 1 bit ('icmp_ln49', D:/Ayah/Percobaan4-RevisiReviewer/common\stencil_stream.inc:49) [91]  (1.870 ns)
+	blocking operation 0.086 ns on control path)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.664 seconds; current allocated memory: 182.812 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.224 seconds; current allocated memory: 184.059 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gauss_stream' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/in_r_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/in_r_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/in_r_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/in_r_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/out_r_V_data_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/out_r_V_keep_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/out_r_V_strb_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'gauss_stream/out_r_V_last_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'gauss_stream' to 's_axilite & ap_ctrl_hs'.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gauss_stream' pipeline 'ROW_COL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Bundling port 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gauss_stream'.
+INFO: [RTMG 210-278] Implementing memory 'gauss_stream_lb_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.72 seconds; current allocated memory: 187.508 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.816 seconds; current allocated memory: 193.727 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.716 seconds; current allocated memory: 196.816 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for gauss_stream.
+INFO: [VLOG 209-307] Generating Verilog RTL for gauss_stream.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 120.82 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 4 seconds. CPU system time: 1 seconds. Elapsed time: 26.246 seconds; current allocated memory: 48.543 MB.
+INFO: [HLS 200-1510] Running: cosim_design -rtl verilog 
+WARNING: [HLS 200-626] This design is unable to schedule all read ports in the first II cycle. The RTL testbench may treat the design as non-pipelined
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "E:/Xilinx/Vitis_HLS/2023.2/tps/win64/msys64/mingw64/bin/g++"
+   Compiling apatb_gauss_stream.cpp
+   Compiling apatb_gauss_stream_util.cpp
+   Compiling tb_size.cpp_pre.cpp.tb.cpp
+   Compiling stream.cpp_pre.cpp.tb.cpp
+   Compiling apatb_gauss_stream_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+image 0: 0 mismatches
+image 1: 0 mismatches
+image 2: 0 mismatches
+TEST PASSED (bit-exact vs software reference)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 4096
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+
+E:\hwsw_work\gauss_gen_stream_opt\solution1\sim\verilog>set PATH= 
+
+E:\hwsw_work\gauss_gen_stream_opt\solution1\sim\verilog>call E:/Xilinx/Vivado/2023.2/bin/xelab xil_defaultlib.apatb_gauss_stream_top glbl -Oenable_linking_all_libraries  -prj gauss_stream.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm  -L floating_point_v7_1_16 -L floating_point_v7_0_21 --lib "ieee_proposed=./ieee_proposed" -s gauss_stream  
+Vivado Simulator v2023.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: E:/Xilinx/Vivado/2023.2/bin/unwrapped/win64.o/xelab.exe xil_defaultlib.apatb_gauss_stream_top glbl -Oenable_linking_all_libraries -prj gauss_stream.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_16 -L floating_point_v7_0_21 --lib ieee_proposed=./ieee_proposed -s gauss_stream 
+Multi-threading is on. Using 6 slave threads.
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/AESL_axi_s_in_r.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_in_r
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/AESL_axi_s_out_r.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_s_out_r
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/AESL_deadlock_idx0_monitor.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_idx0_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/AESL_deadlock_kernel_monitor_top.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_kernel_monitor_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/AESL_fifo.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_gauss_stream_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module gauss_stream
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module gauss_stream_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream_flow_control_loop_pipe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module gauss_stream_flow_control_loop_pipe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream_lb_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module gauss_stream_lb_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream_regslice_both.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module gauss_stream_regslice_both
+INFO: [VRFC 10-311] analyzing module gauss_stream_regslice_both_w1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.gauss_stream_lb_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.gauss_stream_control_s_axi
+Compiling module xil_defaultlib.gauss_stream_flow_control_loop_p...
+Compiling module xil_defaultlib.gauss_stream_regslice_both(DataW...
+Compiling module xil_defaultlib.gauss_stream_regslice_both(DataW...
+Compiling module xil_defaultlib.gauss_stream
+Compiling module xil_defaultlib.fifo(DEPTH=4096)
+Compiling module xil_defaultlib.fifo(DEPTH=4096,WIDTH=1)
+Compiling module xil_defaultlib.AESL_axi_s_in_r
+Compiling module xil_defaultlib.AESL_axi_s_out_r
+Compiling module xil_defaultlib.AESL_axi_slave_control
+Compiling module xil_defaultlib.AESL_deadlock_idx0_monitor
+Compiling module xil_defaultlib.AESL_deadlock_kernel_monitor_top...
+Compiling module xil_defaultlib.nodf_module_intf
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_gauss_stream_top
+Compiling module work.glbl
+Built simulation snapshot gauss_stream
+
+****** xsim v2023.2 (64-bit)
+  **** SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/gauss_stream/xsim_script.tcl
+# xsim {gauss_stream} -autoloadwcfg -tclbatch {gauss_stream.tcl}
+Time resolution is 1 ps
+source gauss_stream.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 3 [0.00%] @ "125000"
+// RTL Simulation : 1 / 3 [100.00%] @ "42605000"
+// RTL Simulation : 2 / 3 [100.00%] @ "85075000"
+// RTL Simulation : 3 / 3 [100.00%] @ "127545000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 127605 ns : File "E:/hwsw_work/gauss_gen_stream_opt/solution1/sim/verilog/gauss_stream.autotb.v" Line 400
+## quit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 16:53:53 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+image 0: 0 mismatches
+image 1: 0 mismatches
+image 2: 0 mismatches
+TEST PASSED (bit-exact vs software reference)
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 4096
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [HLS 200-111] Finished Command cosim_design CPU user time: 5 seconds. CPU system time: 1 seconds. Elapsed time: 76.708 seconds; current allocated memory: 11.703 MB.
+INFO: [HLS 200-1510] Running: export_design -flow impl -rtl verilog -format ip_catalog 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.

@@ -1,0 +1,196 @@
+
+
+================================================================
+== Vitis HLS Report for 'conv5_hw_gen'
+================================================================
+* Date:           Wed Dec 23 16:55:15 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        conv5_gen_opt
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.600 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |        7|        7|  70.000 ns|  70.000 ns|    1|    1|      yes|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    5|       -|      -|    -|
+|Expression       |        -|    -|       0|    320|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|    1|     400|    463|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|      -|    -|
+|Register         |        -|    -|     452|    128|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    6|     852|    911|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    2|      ~0|      1|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------+----------------------+---------+----+-----+-----+-----+
+    |         Instance        |        Module        | BRAM_18K| DSP|  FF | LUT | URAM|
+    +-------------------------+----------------------+---------+----+-----+-----+-----+
+    |control_s_axi_U          |control_s_axi         |        0|   0|  400|  456|    0|
+    |mul_17ns_19ns_35_1_1_U1  |mul_17ns_19ns_35_1_1  |        0|   1|    0|    7|    0|
+    +-------------------------+----------------------+---------+----+-----+-----+-----+
+    |Total                    |                      |        0|   1|  400|  463|    0|
+    +-------------------------+----------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    +-----------------------------------+--------------------------------+--------------+
+    |              Instance             |             Module             |  Expression  |
+    +-----------------------------------+--------------------------------+--------------+
+    |mac_muladd_8ns_5ns_12ns_14_4_1_U2  |mac_muladd_8ns_5ns_12ns_14_4_1  |  i0 * i1 + i2|
+    |mac_muladd_8ns_5ns_14ns_14_4_1_U3  |mac_muladd_8ns_5ns_14ns_14_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_5ns_14ns_15_4_1_U4  |mac_muladd_8ns_5ns_14ns_15_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_5ns_14ns_15_4_1_U5  |mac_muladd_8ns_5ns_14ns_15_4_1  |  i0 + i1 * i2|
+    |mac_muladd_8ns_6ns_15ns_16_4_1_U6  |mac_muladd_8ns_6ns_15ns_16_4_1  |  i0 + i1 * i2|
+    +-----------------------------------+--------------------------------+--------------+
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln101_fu_485_p2    |         +|   0|  0|  12|          11|          11|
+    |add_ln103_fu_652_p2    |         +|   0|  0|  17|          14|          14|
+    |add_ln107_1_fu_503_p2  |         +|   0|  0|  12|          12|          12|
+    |add_ln107_2_fu_513_p2  |         +|   0|  0|  14|          13|          13|
+    |add_ln117_3_fu_693_p2  |         +|   0|  0|  16|          16|          16|
+    |add_ln117_4_fu_539_p2  |         +|   0|  0|  14|          13|          13|
+    |add_ln117_5_fu_549_p2  |         +|   0|  0|  12|          11|          11|
+    |add_ln117_6_fu_559_p2  |         +|   0|  0|  12|          12|          12|
+    |add_ln117_7_fu_569_p2  |         +|   0|  0|  17|          14|          14|
+    |add_ln128_1_fu_603_p2  |         +|   0|  0|  12|          11|          11|
+    |add_ln128_2_fu_613_p2  |         +|   0|  0|  12|          12|          12|
+    |add_ln128_fu_730_p2    |         +|   0|  0|  17|          17|          17|
+    |add_ln98_fu_465_p2     |         +|   0|  0|  12|          12|          12|
+    |t37_fu_447_p2          |         +|   0|  0|  12|          11|          11|
+    |t39_fu_471_p2          |         +|   0|  0|  12|          12|          12|
+    |t42_fu_638_p2          |         +|   0|  0|  14|          13|          13|
+    |t48_fu_681_p2          |         +|   0|  0|  20|          15|          15|
+    |t58_fu_701_p2          |         +|   0|  0|  16|          16|          16|
+    |t69_fu_739_p2          |         +|   0|  0|  17|          17|          17|
+    |t11_fu_353_p2          |         -|   0|  0|  12|          11|          11|
+    |t19_fu_371_p2          |         -|   0|  0|  12|          11|          11|
+    |t33_fu_425_p2          |         -|   0|  0|  12|          11|          11|
+    |t63_fu_720_p2          |         -|   0|  0|  12|          11|          11|
+    |ap_enable_pp0          |       xor|   0|  0|   2|           1|           2|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0| 320|         297|         298|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    +-------------------------------------+----+----+-----+-----------+
+    |                 Name                | FF | LUT| Bits| Const Bits|
+    +-------------------------------------+----+----+-----+-----------+
+    |add_ln101_reg_854                    |  11|   0|   11|          0|
+    |add_ln103_reg_884                    |  14|   0|   14|          0|
+    |add_ln107_2_reg_859                  |  13|   0|   13|          0|
+    |add_ln117_2_reg_914                  |  15|   0|   15|          0|
+    |add_ln117_7_reg_864                  |  14|   0|   14|          0|
+    |add_ln128_2_reg_869                  |  12|   0|   12|          0|
+    |ap_CS_fsm                            |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter5              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter6              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter7              |   1|   0|    1|          0|
+    |px_m1_m1_read_reg_834                |   8|   0|    8|          0|
+    |px_p0_m1_read_reg_829                |   8|   0|    8|          0|
+    |px_p0_p0_read_reg_824                |   8|   0|    8|          0|
+    |px_p0_p0_read_reg_824_pp0_iter1_reg  |   8|   0|    8|          0|
+    |px_p0_p1_read_reg_819                |   8|   0|    8|          0|
+    |px_p1_m1_read_reg_814                |   8|   0|    8|          0|
+    |px_p1_m1_read_reg_814_pp0_iter1_reg  |   8|   0|    8|          0|
+    |px_p2_p0_read_reg_808                |   8|   0|    8|          0|
+    |t39_reg_849                          |  12|   0|   12|          0|
+    |t58_reg_919                          |  16|   0|   16|          0|
+    |t69_reg_924                          |  17|   0|   17|          0|
+    |add_ln107_2_reg_859                  |  64|  32|   13|          0|
+    |add_ln117_7_reg_864                  |  64|  32|   14|          0|
+    |add_ln128_2_reg_869                  |  64|  32|   12|          0|
+    |px_p2_p0_read_reg_808                |  64|  32|    8|          0|
+    +-------------------------------------+----+----+-----+-----------+
+    |Total                                | 452| 128|  243|          0|
+    +-------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-----------------------+-----+-----+------------+--------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_AWADDR   |   in|    8|       s_axi|       control|       pointer|
+|s_axi_control_WVALID   |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_WREADY   |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_WDATA    |   in|   32|       s_axi|       control|       pointer|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|       control|       pointer|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_ARADDR   |   in|    8|       s_axi|       control|       pointer|
+|s_axi_control_RVALID   |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_RREADY   |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_RDATA    |  out|   32|       s_axi|       control|       pointer|
+|s_axi_control_RRESP    |  out|    2|       s_axi|       control|       pointer|
+|s_axi_control_BVALID   |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_BREADY   |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_BRESP    |  out|    2|       s_axi|       control|       pointer|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  conv5_hw_gen|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|  conv5_hw_gen|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|  conv5_hw_gen|  return value|
++-----------------------+-----+-----+------------+--------------+--------------+
+

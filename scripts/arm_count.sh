@@ -1,7 +1,7 @@
 #!/bin/bash
 # Dynamic ARM instruction count of each software reference filter for one 64x64 image.
 set -e
-cd /mnt/d/Ayah/Percobaan2
+cd "$(dirname "$0")/.."
 out=results/arm_count.csv
 echo "kernel,opt,instr_per_image" > $out
 declare -A fn=([sobel]=sobel_codesign_filter [gauss]=gauss_filter [median]=median_filter [conv5]=conv5_filter)

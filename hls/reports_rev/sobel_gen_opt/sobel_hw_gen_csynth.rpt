@@ -1,0 +1,167 @@
+
+
+================================================================
+== Vitis HLS Report for 'sobel_hw_gen'
+================================================================
+* Date:           Wed Dec 23 16:36:11 2026
+
+* Version:        2023.2 (Build 4023990 on Oct 11 2023)
+* Project:        sobel_gen_opt
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.175 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |        2|        2|  20.000 ns|  20.000 ns|    1|    1|      yes|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    232|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        0|    -|     162|    184|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|      -|    -|
+|Register         |        -|    -|      95|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     257|    416|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------+---------------+---------+----+-----+-----+-----+
+    |     Instance    |     Module    | BRAM_18K| DSP|  FF | LUT | URAM|
+    +-----------------+---------------+---------+----+-----+-----+-----+
+    |control_s_axi_U  |control_s_axi  |        0|   0|  162|  184|    0|
+    +-----------------+---------------+---------+----+-----+-----+-----+
+    |Total            |               |        0|   0|  162|  184|    0|
+    +-----------------+---------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |add_ln38_fu_217_p2    |         +|   0|  0|  14|           9|           9|
+    |add_ln46_1_fu_237_p2  |         +|   0|  0|  14|           9|           9|
+    |add_ln46_fu_275_p2    |         +|   0|  0|  11|          11|          11|
+    |add_ln50_fu_355_p2    |         +|   0|  0|  15|           8|           8|
+    |t12_fu_207_p2         |         +|   0|  0|  13|          10|          10|
+    |t13_fu_227_p2         |         +|   0|  0|  13|          10|          10|
+    |t20_fu_269_p2         |         +|   0|  0|  11|          11|          11|
+    |t21_fu_283_p2         |         +|   0|  0|  11|          11|          11|
+    |t24_fu_359_p2         |         +|   0|  0|  12|          11|          11|
+    |t4_fu_163_p2          |         +|   0|  0|  14|           9|           9|
+    |sub_ln47_fu_301_p2    |         -|   0|  0|  13|           1|          10|
+    |sub_ln48_fu_331_p2    |         -|   0|  0|  13|           1|          10|
+    |t14_fu_249_p2         |         -|   0|  0|  11|          11|          11|
+    |t1_fu_145_p2          |         -|   0|  0|  13|           1|          10|
+    |t5_fu_173_p2          |         -|   0|  0|  12|          11|          11|
+    |icmp_ln50_fu_365_p2   |      icmp|   0|  0|  12|          11|           8|
+    |result                |    select|   0|  0|   8|           1|           8|
+    |t22_fu_307_p3         |    select|   0|  0|  10|           1|          10|
+    |t23_fu_337_p3         |    select|   0|  0|  10|           1|          10|
+    |ap_enable_pp0         |       xor|   0|  0|   2|           1|           2|
+    +----------------------+----------+----+---+----+------------+------------+
+    |Total                 |          |   0|  0| 232|         139|         189|
+    +----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    N/A
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |add_ln46_1_reg_405       |   9|   0|    9|          0|
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2  |   1|   0|    1|          0|
+    |px_p1_p0_read_reg_385    |   8|   0|    8|          0|
+    |px_p1_p1_read_reg_380    |   8|   0|    8|          0|
+    |t12_reg_395              |  10|   0|   10|          0|
+    |t13_reg_400              |  10|   0|   10|          0|
+    |t22_reg_410              |  10|   0|   10|          0|
+    |t23_reg_420              |  10|   0|   10|          0|
+    |t5_reg_390               |  11|   0|   11|          0|
+    |trunc_ln47_1_reg_415     |   8|   0|    8|          0|
+    |trunc_ln48_1_reg_425     |   8|   0|    8|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    |  95|   0|   95|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+--------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  | Source Object|    C Type    |
++-----------------------+-----+-----+------------+--------------+--------------+
+|s_axi_control_AWVALID  |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_AWREADY  |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_AWADDR   |   in|    7|       s_axi|       control|       pointer|
+|s_axi_control_WVALID   |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_WREADY   |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_WDATA    |   in|   32|       s_axi|       control|       pointer|
+|s_axi_control_WSTRB    |   in|    4|       s_axi|       control|       pointer|
+|s_axi_control_ARVALID  |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_ARREADY  |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_ARADDR   |   in|    7|       s_axi|       control|       pointer|
+|s_axi_control_RVALID   |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_RREADY   |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_RDATA    |  out|   32|       s_axi|       control|       pointer|
+|s_axi_control_RRESP    |  out|    2|       s_axi|       control|       pointer|
+|s_axi_control_BVALID   |  out|    1|       s_axi|       control|       pointer|
+|s_axi_control_BREADY   |   in|    1|       s_axi|       control|       pointer|
+|s_axi_control_BRESP    |  out|    2|       s_axi|       control|       pointer|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  sobel_hw_gen|  return value|
+|ap_rst_n               |   in|    1|  ap_ctrl_hs|  sobel_hw_gen|  return value|
+|interrupt              |  out|    1|  ap_ctrl_hs|  sobel_hw_gen|  return value|
++-----------------------+-----+-----+------------+--------------+--------------+
+

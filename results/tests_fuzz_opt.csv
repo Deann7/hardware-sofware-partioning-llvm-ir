@@ -1,0 +1,200 @@
+fuzz_000,PASS,50,0,0,0
+fuzz_001,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_002,PASS,50,0,0,0
+fuzz_003,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_004,REJECTED,hardware slice is empty
+fuzz_005,REJECTED,no output store found
+fuzz_006,PASS,50,0,0,0
+fuzz_007,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_008,PASS,50,0,0,0
+fuzz_009,PASS,50,0,0,0
+fuzz_010,PASS,50,0,0,0
+fuzz_011,PASS,50,0,0,0
+fuzz_012,PASS,50,0,0,0
+fuzz_013,PASS,50,0,0,0
+fuzz_014,PASS,50,0,0,0
+fuzz_015,PASS,50,0,0,0
+fuzz_016,PASS,50,0,0,0
+fuzz_017,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_018,PASS,50,0,0,0
+fuzz_019,PASS,50,0,0,0
+fuzz_020,PASS,50,0,0,0
+fuzz_021,REJECTED,data phi with more than two incoming values
+fuzz_022,PASS,50,0,0,0
+fuzz_023,PASS,50,0,0,0
+fuzz_024,REJECTED,no output store found
+fuzz_025,PASS,50,0,0,0
+fuzz_026,PASS,50,0,0,0
+fuzz_027,REJECTED,hardware slice is empty
+fuzz_028,PASS,50,0,0,0
+fuzz_029,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_030,PASS,50,0,0,0
+fuzz_031,PASS,50,0,0,0
+fuzz_032,REJECTED,hardware slice is empty
+fuzz_033,PASS,50,0,0,0
+fuzz_034,PASS,50,0,0,0
+fuzz_035,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_036,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_037,PASS,50,0,0,0
+fuzz_038,PASS,50,0,0,0
+fuzz_039,PASS,50,0,0,0
+fuzz_040,PASS,50,0,0,0
+fuzz_041,PASS,50,0,0,0
+fuzz_042,PASS,50,0,0,0
+fuzz_043,PASS,50,0,0,0
+fuzz_044,PASS,50,0,0,0
+fuzz_045,REJECTED,computed region is not the interior given by the window radius
+fuzz_046,PASS,50,0,0,0
+fuzz_047,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_048,PASS,50,0,0,0
+fuzz_049,PASS,50,0,0,0
+fuzz_050,REJECTED,hardware slice is empty
+fuzz_051,PASS,50,0,0,0
+fuzz_052,PASS,50,0,0,0
+fuzz_053,PASS,50,0,0,0
+fuzz_054,PASS,50,0,0,0
+fuzz_055,PASS,50,0,0,0
+fuzz_056,PASS,50,0,0,0
+fuzz_057,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_058,REJECTED,hardware slice is empty
+fuzz_059,PASS,50,0,0,0
+fuzz_060,PASS,50,0,0,0
+fuzz_061,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_062,PASS,50,0,0,0
+fuzz_063,REJECTED,no output store found
+fuzz_064,PASS,50,0,0,0
+fuzz_065,PASS,50,0,0,0
+fuzz_066,REJECTED,data phi with more than two incoming values
+fuzz_067,PASS,50,0,0,0
+fuzz_068,PASS,50,0,0,0
+fuzz_069,PASS,50,0,0,0
+fuzz_070,PASS,50,0,0,0
+fuzz_071,PASS,50,0,0,0
+fuzz_072,PASS,50,0,0,0
+fuzz_073,PASS,50,0,0,0
+fuzz_074,PASS,50,0,0,0
+fuzz_075,REJECTED,hardware slice is empty
+fuzz_076,PASS,50,0,0,0
+fuzz_077,PASS,50,0,0,0
+fuzz_078,PASS,50,0,0,0
+fuzz_079,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_080,PASS,50,0,0,0
+fuzz_081,PASS,50,0,0,0
+fuzz_082,PASS,50,0,0,0
+fuzz_083,PASS,50,0,0,0
+fuzz_084,PASS,50,0,0,0
+fuzz_085,PASS,50,0,0,0
+fuzz_086,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_087,PASS,50,0,0,0
+fuzz_088,REJECTED,computed region is not the interior given by the window radius
+fuzz_089,PASS,50,0,0,0
+fuzz_090,PASS,50,0,0,0
+fuzz_091,REJECTED,computed region is not the interior given by the window radius
+fuzz_092,PASS,50,0,0,0
+fuzz_093,REJECTED,data phi with more than two incoming values
+fuzz_094,PASS,50,0,0,0
+fuzz_095,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_096,PASS,50,0,0,0
+fuzz_097,REJECTED,hardware slice is empty
+fuzz_098,REJECTED,no output store found
+fuzz_099,PASS,50,0,0,0
+fuzz_100,PASS,50,0,0,0
+fuzz_101,PASS,50,0,0,0
+fuzz_102,PASS,50,0,0,0
+fuzz_103,PASS,50,0,0,0
+fuzz_104,PASS,50,0,0,0
+fuzz_105,PASS,50,0,0,0
+fuzz_106,PASS,50,0,0,0
+fuzz_107,REJECTED,computed region is not the interior given by the window radius
+fuzz_108,REJECTED,more than one software default value
+fuzz_109,REJECTED,hardware slice is empty
+fuzz_110,PASS,50,0,0,0
+fuzz_111,PASS,50,0,0,0
+fuzz_112,REJECTED,hardware slice is empty
+fuzz_113,REJECTED,hardware slice is empty
+fuzz_114,REJECTED,no output store found
+fuzz_115,PASS,50,0,0,0
+fuzz_116,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_117,REJECTED,more than one software default value
+fuzz_118,REJECTED,no output store found
+fuzz_119,PASS,50,0,0,0
+fuzz_120,PASS,50,0,0,0
+fuzz_121,PASS,50,0,0,0
+fuzz_122,PASS,50,0,0,0
+fuzz_123,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_124,PASS,50,0,0,0
+fuzz_125,REJECTED,no output store found
+fuzz_126,PASS,50,0,0,0
+fuzz_127,PASS,50,0,0,0
+fuzz_128,PASS,50,0,0,0
+fuzz_129,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_130,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_131,PASS,50,0,0,0
+fuzz_132,PASS,50,0,0,0
+fuzz_133,PASS,50,0,0,0
+fuzz_134,PASS,50,0,0,0
+fuzz_135,PASS,50,0,0,0
+fuzz_136,PASS,50,0,0,0
+fuzz_137,PASS,50,0,0,0
+fuzz_138,PASS,50,0,0,0
+fuzz_139,PASS,50,0,0,0
+fuzz_140,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_141,PASS,50,0,0,0
+fuzz_142,PASS,50,0,0,0
+fuzz_143,PASS,50,0,0,0
+fuzz_144,REJECTED,computed region is not the interior given by the window radius
+fuzz_145,PASS,50,0,0,0
+fuzz_146,PASS,50,0,0,0
+fuzz_147,PASS,50,0,0,0
+fuzz_148,PASS,50,0,0,0
+fuzz_149,PASS,50,0,0,0
+fuzz_150,PASS,50,0,0,0
+fuzz_151,REJECTED,no output store found
+fuzz_152,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_153,PASS,50,0,0,0
+fuzz_154,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_155,PASS,50,0,0,0
+fuzz_156,REJECTED,more than one software default value
+fuzz_157,PASS,50,0,0,0
+fuzz_158,PASS,50,0,0,0
+fuzz_159,PASS,50,0,0,0
+fuzz_160,PASS,50,0,0,0
+fuzz_161,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_162,PASS,50,0,0,0
+fuzz_163,REJECTED,no output store found
+fuzz_164,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_165,PASS,50,0,0,0
+fuzz_166,REJECTED,computed region is not the interior given by the window radius
+fuzz_167,PASS,50,0,0,0
+fuzz_168,PASS,50,0,0,0
+fuzz_169,PASS,50,0,0,0
+fuzz_170,REJECTED,data phi with more than two incoming values
+fuzz_171,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_172,PASS,50,0,0,0
+fuzz_173,PASS,50,0,0,0
+fuzz_174,REJECTED,hardware slice is empty
+fuzz_175,PASS,50,0,0,0
+fuzz_176,PASS,50,0,0,0
+fuzz_177,PASS,50,0,0,0
+fuzz_178,REJECTED,no output store found
+fuzz_179,PASS,50,0,0,0
+fuzz_180,PASS,50,0,0,0
+fuzz_181,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_182,PASS,50,0,0,0
+fuzz_183,PASS,50,0,0,0
+fuzz_184,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_185,PASS,50,0,0,0
+fuzz_186,PASS,50,0,0,0
+fuzz_187,REJECTED,hardware slice is empty
+fuzz_188,PASS,50,0,0,0
+fuzz_189,PASS,50,0,0,0
+fuzz_190,PASS,50,0,0,0
+fuzz_191,REJECTED,slice consumes software scalars; not supported by the driver
+fuzz_192,PASS,50,0,0,0
+fuzz_193,PASS,50,0,0,0
+fuzz_194,PASS,50,0,0,0
+fuzz_195,PASS,50,0,0,0
+fuzz_196,PASS,50,0,0,0
+fuzz_197,PASS,50,0,0,0
+fuzz_198,PASS,50,0,0,0
+fuzz_199,PASS,50,0,0,0

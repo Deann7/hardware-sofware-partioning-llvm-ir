@@ -28,6 +28,7 @@
 #include "llvm/Analysis/ScalarEvolution.h"
 #include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/IRBuilder.h"
@@ -45,8 +46,13 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/raw_ostream.h"
 
+#include "llvm/IR/GetElementPtrTypeIterator.h"
+#include "llvm/Support/MathExtras.h"
+
 #include <algorithm>
+#include <functional>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -58,6 +64,12 @@ static cl::opt<std::string> KernelName("hwsw-kernel", cl::init("kernel"),
                                        cl::desc("Prefix of generated names"));
 static cl::opt<unsigned> RowWidth("hwsw-row-width", cl::init(64),
                                   cl::desc("Image row width in elements"));
+static cl::opt<unsigned> Rows("hwsw-rows", cl::init(0),
+                              cl::desc("Image rows (0: same as the row width)"));
+static cl::opt<bool> Narrow("hwsw-narrow", cl::init(false),
+                            cl::desc("Narrow unsigned values with a constant-range analysis"));
+static cl::opt<bool> ShareCmp("hwsw-share-cmp", cl::init(false),
+                              cl::desc("Emit min/max of the same operands with one comparator"));
 
 namespace {
 
@@ -86,6 +98,18 @@ class Partitioner {
   DenseMap<Value *, Constant *> Folded;
   DenseMap<PHINode *, std::pair<Value *, bool>> PhiCond; // cond, true-edge is incoming 0
   DenseMap<Value *, bool> InductionDep;
+  DenseMap<Value *, unsigned> NarrowBits; // only filled with -hwsw-narrow
+
+  // Concrete value of an integer or pointer that depends only on traversal control.
+  struct CVal {
+    Value *Base = nullptr; // pointer base, null for integers
+    int64_t V = 0;
+  };
+  struct Write {
+    int64_t Off;
+    bool Hw;
+    bool operator==(const Write &O) const { return Off == O.Off && Hw == O.Hw; }
+  };
 
 public:
   std::string Err;
@@ -102,6 +126,22 @@ public:
   void rewriteSoftware();
 
 private:
+  bool checkMemory();
+  bool checkTraversal();
+  bool traverse(bool DataBranch, std::vector<Write> &Log);
+  void computeWidths();
+  int radius() const {
+    int R = 0;
+    for (auto &BI : Inputs)
+      R = std::max({R, std::abs(BI.Dy), std::abs(BI.Dx)});
+    return R;
+  }
+  unsigned rows() const { return Rows ? (unsigned)Rows : (unsigned)RowWidth; }
+  std::string valType(Value *V) {
+    auto It = NarrowBits.find(V);
+    return "ap_uint<" + std::to_string(It == NarrowBits.end() ? V->getType()->getIntegerBitWidth()
+                                                               : It->second) + ">";
+  }
   bool fail(const Twine &Msg) {
     Err = Msg.str();
     return false;
@@ -221,6 +261,17 @@ bool Partitioner::addBoundaryLoad(LoadInst *L) {
   Value *LP = L->getPointerOperand();
   Value *SP = Store->getPointerOperand();
   Value *LB = getUnderlyingObject(LP), *SB = getUnderlyingObject(SP);
+  if (!isa<Argument>(LB))
+    return fail("boundary load does not read a function argument");
+  if (LB == SB)
+    return fail("input and output are the same array (in-place kernel)");
+  if (!L->getType()->isIntegerTy(8))
+    return fail("boundary load is not an 8-bit element");
+  if (!L->isSimple())
+    return fail("volatile or atomic load in hardware slice");
+  if (!Inputs.empty() &&
+      getUnderlyingObject(Inputs.front().Load->getPointerOperand()) != LB)
+    return fail("window is gathered from more than one input array");
   const SCEV *LOff = SE.getMinusSCEV(SE.getSCEV(LP), SE.getSCEV(LB));
   const SCEV *SOff = SE.getMinusSCEV(SE.getSCEV(SP), SE.getSCEV(SB));
   auto *D = dyn_cast<SCEVConstant>(SE.getMinusSCEV(LOff, SOff));
@@ -248,6 +299,11 @@ bool Partitioner::visit(Value *V) {
   if (HW.count(I) || InputIdx.count(I) || LiveIns.count(I) || Folded.count(I))
     return true;
 
+  if (!I->getType()->isIntegerTy())
+    return fail("non-integer value in hardware slice");
+  for (Value *Op : I->operands())
+    if (!isa<LoadInst>(I) && !isa<CallInst>(I) && !Op->getType()->isIntegerTy())
+      return fail("non-integer operand in hardware slice");
   if (auto *L = dyn_cast<LoadInst>(I)) {
     if (isInductionDependent(L->getPointerOperand()))
       return addBoundaryLoad(L);
@@ -304,6 +360,9 @@ bool Partitioner::visit(Value *V) {
     return visit(II->getArgOperand(0)) &&
            (II->getIntrinsicID() == Intrinsic::abs || visit(II->getArgOperand(1)));
   }
+  if (!isa<BinaryOperator>(I) && !isa<ICmpInst>(I) && !isa<SelectInst>(I) && !isa<ZExtInst>(I) &&
+      !isa<SExtInst>(I) && !isa<TruncInst>(I) && !isa<FreezeInst>(I))
+    return fail("unsupported instruction in hardware slice: " + std::string(I->getOpcodeName()));
   HW.insert(I);
   for (Value *Op : I->operands())
     if (!visit(Op))
@@ -323,6 +382,8 @@ bool Partitioner::run() {
     }
   if (!Store)
     return fail("no output store found");
+  if (!Store->getValueOperand()->getType()->isIntegerTy(8))
+    return fail("output is not an 8-bit element");
   Body = LI.getLoopFor(Store->getParent());
   if (!Body)
     return fail("output store is not inside a traversal loop");
@@ -348,7 +409,228 @@ bool Partitioner::run() {
             [](const BoundaryInput &A, const BoundaryInput &B) { return A.Offset < B.Offset; });
   for (unsigned K = 0; K < Inputs.size(); ++K)
     InputIdx[Inputs[K].Load] = K;
+  for (unsigned K = 1; K < Inputs.size(); ++K)
+    if (Inputs[K].Offset == Inputs[K - 1].Offset)
+      return fail("window position is loaded more than once");
+  if (!isa<ConstantInt>(Default) || !cast<ConstantInt>(Default)->isZero())
+    return fail("border value is not zero");
+  if (!checkMemory() || !checkTraversal())
+    return false;
+  if (Narrow)
+    computeWidths();
   return true;
+}
+
+// The slice has one output array; any other visible memory effect would be lost in the streaming form.
+bool Partitioner::checkMemory() {
+  Value *Out = getUnderlyingObject(Store->getPointerOperand());
+  for (Instruction &I : instructions(F)) {
+    if (auto *S = dyn_cast<StoreInst>(&I)) {
+      Value *B = getUnderlyingObject(S->getPointerOperand());
+      if (B != Out && !isa<AllocaInst>(B))
+        return fail("store to a second output");
+      if (B == Out && S != Store && S->getValueOperand() != Default)
+        return fail("border value differs from the recorded default value");
+    } else if (auto *C = dyn_cast<CallInst>(&I)) {
+      if (C->mayWriteToMemory() && !C->isLifetimeStartOrEnd() && !isa<DbgInfoIntrinsic>(C) &&
+          !isa<AssumeInst>(C) && !isa<NoAliasScopeDeclInst>(C))
+        return fail("call with memory side effects in the function");
+    }
+  }
+  return true;
+}
+
+// Executes the traversal control of the whole function (loop counters, border tests and addresses; pixel data stays
+// unknown) and logs every write to the output array. A branch on pixel data takes the side given by DataBranch.
+bool Partitioner::traverse(bool DataBranch, std::vector<Write> &Log) {
+  DenseMap<Value *, std::optional<CVal>> Env;
+  Value *Out = getUnderlyingObject(Store->getPointerOperand());
+  const DataLayout &DL = F.getParent()->getDataLayout();
+  auto Get = [&](Value *V) -> std::optional<CVal> {
+    if (auto *C = dyn_cast<ConstantInt>(V))
+      return C->getBitWidth() <= 64 ? std::optional<CVal>(CVal{nullptr, C->getSExtValue()}) : std::nullopt;
+    if (V->getType()->isPointerTy() && isa<Argument>(V))
+      return CVal{V, 0};
+    auto It = Env.find(V);
+    return It == Env.end() ? std::nullopt : It->second;
+  };
+  auto Wrap = [](uint64_t V, unsigned W) { return W >= 64 ? (int64_t)V : SignExtend64(V, W); };
+  auto Eval = [&](Instruction &I) -> std::optional<CVal> {
+    if (auto *G = dyn_cast<GetElementPtrInst>(&I)) {
+      auto B = Get(G->getPointerOperand());
+      if (!B)
+        return std::nullopt;
+      int64_t Off = B->V;
+      for (auto GTI = gep_type_begin(G), E = gep_type_end(G); GTI != E; ++GTI) {
+        auto Ix = Get(GTI.getOperand());
+        if (!Ix || GTI.isStruct())
+          return std::nullopt;
+        Off += Ix->V * (int64_t)GTI.getSequentialElementStride(DL).getFixedValue();
+      }
+      return CVal{B->Base, Off};
+    }
+    if (auto *S = dyn_cast<SelectInst>(&I)) {
+      auto C = Get(S->getCondition());
+      return C ? Get(C->V ? S->getTrueValue() : S->getFalseValue()) : std::nullopt;
+    }
+    if (!I.getType()->isIntegerTy() || I.getType()->getIntegerBitWidth() > 64)
+      return std::nullopt;
+    unsigned W = I.getType()->getIntegerBitWidth();
+    if (isa<CastInst>(I) || isa<FreezeInst>(I)) {
+      auto A = Get(I.getOperand(0));
+      if (!A || A->Base || !I.getOperand(0)->getType()->isIntegerTy())
+        return std::nullopt;
+      unsigned SW = I.getOperand(0)->getType()->getIntegerBitWidth();
+      uint64_t V = isa<ZExtInst>(I) && SW < 64 ? (uint64_t)A->V & maskTrailingOnes<uint64_t>(SW) : A->V;
+      return CVal{nullptr, Wrap(V, W)};
+    }
+    if (!isa<BinaryOperator>(I) && !isa<ICmpInst>(I))
+      return std::nullopt;
+    auto A = Get(I.getOperand(0)), B = Get(I.getOperand(1));
+    if (!A || !B || A->Base || B->Base)
+      return std::nullopt;
+    unsigned OW = I.getOperand(0)->getType()->getIntegerBitWidth();
+    APInt X(OW, (uint64_t)A->V, true), Y(OW, (uint64_t)B->V, true);
+    if (auto *C = dyn_cast<ICmpInst>(&I))
+      return CVal{nullptr, ICmpInst::compare(X, Y, C->getPredicate()) ? -1 : 0};
+    APInt Z(OW, 0);
+    switch (I.getOpcode()) {
+    case Instruction::Add: Z = X + Y; break;
+    case Instruction::Sub: Z = X - Y; break;
+    case Instruction::Mul: Z = X * Y; break;
+    case Instruction::And: Z = X & Y; break;
+    case Instruction::Or:  Z = X | Y; break;
+    case Instruction::Xor: Z = X ^ Y; break;
+    case Instruction::Shl: if (Y.uge(OW)) return std::nullopt; Z = X.shl(Y); break;
+    case Instruction::LShr: if (Y.uge(OW)) return std::nullopt; Z = X.lshr(Y); break;
+    case Instruction::AShr: if (Y.uge(OW)) return std::nullopt; Z = X.ashr(Y); break;
+    default: return std::nullopt;
+    }
+    return CVal{nullptr, Z.getSExtValue()};
+  };
+  // Resolves whether the stored value is the hardware root on the path that was taken.
+  DenseMap<Value *, Value *> Taken;
+  std::function<Value *(Value *)> Src = [&](Value *V) -> Value * {
+    if (V == Root || isa<Constant>(V))
+      return V;
+    if (auto *S = dyn_cast<SelectInst>(V)) {
+      auto C = Get(S->getCondition());
+      return C ? Src(C->V ? S->getTrueValue() : S->getFalseValue()) : nullptr;
+    }
+    auto It = Taken.find(V);
+    return It == Taken.end() ? nullptr : It->second;
+  };
+  BasicBlock *BB = &F.getEntryBlock(), *Prev = nullptr;
+  const uint64_t Limit = 64ull * RowWidth * rows() + 100000;
+  for (uint64_t Steps = 0;; ++Steps) {
+    if (Steps > Limit)
+      return fail("traversal does not terminate within the image size");
+    SmallVector<std::tuple<PHINode *, std::optional<CVal>, Value *>, 8> Phis;
+    for (PHINode &P : BB->phis()) {
+      Value *In = P.getIncomingValueForBlock(Prev);
+      Phis.push_back({&P, Get(In), Src(In)});
+    }
+    for (auto &[P, C, T] : Phis) {
+      Env[P] = C;
+      Taken[P] = T;
+    }
+    for (Instruction &I : *BB) {
+      if (isa<PHINode>(I) || I.isTerminator())
+        continue;
+      if (auto *S = dyn_cast<StoreInst>(&I)) {
+        if (isa<AllocaInst>(getUnderlyingObject(S->getPointerOperand())))
+          continue;
+        auto P = Get(S->getPointerOperand());
+        if (!P || P->Base != Out)
+          return fail("output address is not known from the traversal");
+        Value *V = Src(S->getValueOperand());
+        if (!V || (V != Root && V != Default))
+          return fail("stored value is neither the hardware root nor the default value");
+        Log.push_back({P->V, V == Root});
+        if (V == Root)
+          for (auto &BI : Inputs) {
+            auto L = Get(BI.Load->getPointerOperand());
+            if (!L || L->V != P->V + BI.Offset)
+              return fail("window offset does not hold at every pixel");
+          }
+        continue;
+      }
+      Env[&I] = Eval(I);
+    }
+    Prev = BB;
+    Instruction *T = BB->getTerminator();
+    if (isa<ReturnInst>(T))
+      return true;
+    auto *Br = dyn_cast<BranchInst>(T);
+    if (!Br)
+      return fail("unsupported terminator in the traversal");
+    if (Br->isUnconditional()) {
+      BB = Br->getSuccessor(0);
+      continue;
+    }
+    auto C = Get(Br->getCondition());
+    BB = Br->getSuccessor((C ? C->V != 0 : DataBranch) ? 0 : 1);
+  }
+}
+
+// The generated driver and the streaming template compute the interior [R, H-R) x [R, W-R) and write the default value
+// elsewhere. The function must do exactly that, whatever form its loops and border tests have in the IR.
+bool Partitioner::checkTraversal() {
+  std::vector<Write> A, B;
+  if (!traverse(true, A) || !traverse(false, B))
+    return false;
+  if (A != B)
+    return fail("output write depends on pixel data");
+  int64_t W = RowWidth, H = rows(), R = radius();
+  std::vector<char> Seen(W * H, 0);
+  for (const Write &X : A) {
+    if (X.Off < 0 || X.Off >= W * H)
+      return fail("output write outside the configured image size");
+    if (Seen[X.Off]++)
+      return fail("output pixel is written more than once");
+    int64_t Y = X.Off / W, C = X.Off % W;
+    bool Interior = Y >= R && Y < H - R && C >= R && C < W - R;
+    if (Interior != X.Hw)
+      return fail("computed region is not the interior given by the window radius");
+  }
+  if ((int64_t)A.size() != W * H)
+    return fail("some output pixels are never written");
+  return true;
+}
+
+// Unsigned value ranges of the slice, starting from 8-bit pixels. A value whose range does not wrap is declared with
+// the bits it needs; every other value keeps the IR width.
+void Partitioner::computeWidths() {
+  DenseMap<Value *, ConstantRange> CR;
+  auto Get = [&](Value *V) {
+    if (Folded.count(V))
+      V = Folded[V];
+    if (auto *C = dyn_cast<ConstantInt>(V))
+      return ConstantRange(C->getValue());
+    auto It = CR.find(V);
+    return It == CR.end() ? ConstantRange::getFull(V->getType()->getIntegerBitWidth()) : It->second;
+  };
+  for (Instruction *I : orderedHW()) {
+    unsigned W = I->getType()->getIntegerBitWidth();
+    ConstantRange R = ConstantRange::getFull(W);
+    if (auto *B = dyn_cast<BinaryOperator>(I))
+      R = Get(I->getOperand(0)).binaryOp(B->getOpcode(), Get(I->getOperand(1)));
+    else if (isa<ZExtInst>(I) || isa<SExtInst>(I) || isa<TruncInst>(I))
+      R = Get(I->getOperand(0)).castOp(cast<CastInst>(I)->getOpcode(), W);
+    else if (isa<SelectInst>(I))
+      R = Get(I->getOperand(1)).unionWith(Get(I->getOperand(2)));
+    else if (auto *II = dyn_cast<IntrinsicInst>(I)) {
+      SmallVector<ConstantRange, 2> Ops;
+      for (Value *Op : II->args())
+        Ops.push_back(Get(Op));
+      if (ConstantRange::isIntrinsicSupported(II->getIntrinsicID()))
+        R = ConstantRange::intrinsic(II->getIntrinsicID(), Ops);
+    }
+    CR.insert({I, R});
+    unsigned Bits = std::max(1u, R.getUnsignedMax().getActiveBits());
+    if (Bits < W)
+      NarrowBits[I] = Bits;
+  }
 }
 
 void Partitioner::annotate() {
@@ -386,6 +668,8 @@ std::string Partitioner::name(Value *V, DenseMap<Value *, std::string> &Names) {
 std::string Partitioner::expr(Instruction *I, DenseMap<Value *, std::string> &Names) {
   auto N = [&](unsigned K) { return name(I->getOperand(K), Names); };
   Type *T0 = I->getOperand(0)->getType();
+  // With narrowed operands both arms of a conditional are widened to one common type.
+  auto W = [&](const std::string &E) { return NarrowBits.empty() ? E : apType(I->getType()) + "(" + E + ")"; };
   if (auto *B = dyn_cast<BinaryOperator>(I)) {
     std::string A = N(0), C = N(1);
     switch (B->getOpcode()) {
@@ -395,7 +679,8 @@ std::string Partitioner::expr(Instruction *I, DenseMap<Value *, std::string> &Na
     case Instruction::And: return A + " & " + C;
     case Instruction::Or:  return A + " | " + C;
     case Instruction::Xor: return A + " ^ " + C;
-    case Instruction::Shl: return A + " << (unsigned)(" + C + ")";
+    case Instruction::Shl:
+      return (NarrowBits.empty() ? A : apType(T0) + "(" + A + ")") + " << (unsigned)(" + C + ")";
     case Instruction::LShr: return A + " >> (unsigned)(" + C + ")";
     case Instruction::AShr: return sgn(A, T0) + " >> (unsigned)(" + C + ")";
     case Instruction::UDiv: return A + " / " + C;
@@ -422,10 +707,11 @@ std::string Partitioner::expr(Instruction *I, DenseMap<Value *, std::string> &Na
     }
   }
   if (isa<SelectInst>(I))
-    return N(0) + " ? " + N(1) + " : " + N(2);
+    return N(0) + " ? " + W(N(1)) + " : " + W(N(2));
   if (auto *P = dyn_cast<PHINode>(I)) {
     auto PC = PhiCond[P];
     std::string A = name(P->getIncomingValue(0), Names), B = name(P->getIncomingValue(1), Names);
+    A = W(A), B = W(B);
     return name(PC.first, Names) + " ? " + (PC.second ? A + " : " + B : B + " : " + A);
   }
   if (isa<ZExtInst>(I) || isa<TruncInst>(I) || isa<FreezeInst>(I))
@@ -437,11 +723,14 @@ std::string Partitioner::expr(Instruction *I, DenseMap<Value *, std::string> &Na
     std::string T = apType(I->getType());
     switch (II->getIntrinsicID()) {
     case Intrinsic::abs:
-      return "(" + sgn(A, T0) + " < 0) ? (" + T + ")(-" + sgn(A, T0) + ") : " + A;
-    case Intrinsic::smax: return "(" + sgn(A, T0) + " > " + sgn(B, T0) + ") ? " + A + " : " + B;
-    case Intrinsic::smin: return "(" + sgn(A, T0) + " < " + sgn(B, T0) + ") ? " + A + " : " + B;
-    case Intrinsic::umax: return "(" + A + " > " + B + ") ? " + A + " : " + B;
-    case Intrinsic::umin: return "(" + A + " < " + B + ") ? " + A + " : " + B;
+      return "(" + sgn(A, T0) + " < 0) ? (" + T + ")(-" + sgn(A, T0) + ") : " + W(A);
+    case Intrinsic::smax: return "(" + sgn(A, T0) + " > " + sgn(B, T0) + ") ? " + W(A) + " : " + W(B);
+    case Intrinsic::smin: return "(" + sgn(A, T0) + " < " + sgn(B, T0) + ") ? " + W(A) + " : " + W(B);
+    case Intrinsic::umax:
+      if (ShareCmp)
+        return "(" + A + " < " + B + ") ? " + W(B) + " : " + W(A);
+      return "(" + A + " > " + B + ") ? " + W(A) + " : " + W(B);
+    case Intrinsic::umin: return "(" + A + " < " + B + ") ? " + W(A) + " : " + W(B);
     default: break;
     }
   }
@@ -475,7 +764,7 @@ bool Partitioner::emitKernel(const std::string &Path) {
   unsigned K = 0;
   for (Instruction *I : orderedHW()) {
     std::string V = "t" + std::to_string(K++);
-    OS << "    " << apType(I->getType()) << " " << V << " = " << expr(I, Names) << ";\n";
+    OS << "    " << valType(I) << " " << V << " = " << expr(I, Names) << ";\n";
     Names[I] = V;
   }
   OS << "    *result = (unsigned char)" << name(Root, Names) << ";\n}\n\n";
@@ -503,8 +792,10 @@ bool Partitioner::emitStream(const std::string &Path) {
   OS << "// Generated by the HwSwPartition LLVM pass from function '" << F.getName()
      << "'.\n// Streaming wrapper: extracted datapath (" << HW.size() << " IR instructions) as the\n"
      << "// window operator of the line-buffer stencil template. Do not edit.\n"
-     << "#include \"ap_int.h\"\n#define K_S " << 2 * R + 1 << "\n#define IMG_N " << RowWidth
-     << "\n\nstatic unsigned char kop(unsigned char w[K_S][K_S]) {\n#pragma HLS INLINE\n";
+     << "#include \"ap_int.h\"\n#define K_S " << 2 * R + 1 << "\n#define IMG_N " << RowWidth;
+  if (rows() != RowWidth)
+    OS << "\n#define IMG_H " << rows();
+  OS << "\n\nstatic unsigned char kop(unsigned char w[K_S][K_S]) {\n#pragma HLS INLINE\n";
   for (auto &BI : Inputs) {
     std::string V = "w_" + BI.Name.substr(3);
     OS << "    " << apType(BI.Load->getType()) << " " << V << " = w[" << BI.Dy + R << "]["
@@ -514,7 +805,7 @@ bool Partitioner::emitStream(const std::string &Path) {
   unsigned K = 0;
   for (Instruction *I : orderedHW()) {
     std::string V = "t" + std::to_string(K++);
-    OS << "    " << apType(I->getType()) << " " << V << " = " << expr(I, Names) << ";\n";
+    OS << "    " << valType(I) << " " << V << " = " << expr(I, Names) << ";\n";
     Names[I] = V;
   }
   OS << "    return (unsigned char)" << name(Root, Names) << ";\n}\n\n#define STREAM_TOP "
@@ -539,8 +830,9 @@ bool Partitioner::emitDriver(const std::string &Path) {
   OS << "unsigned char *);\n\n";
   OS << "static void run_dut(img_t in, img_t out) {\n"
      << "    const int R = " << R << ";\n"
-     << "    for (int y = 0; y < N; y++)\n        for (int x = 0; x < N; x++) {\n"
-     << "            if (y < R || y >= N - R || x < R || x >= N - R) { out[y][x] = "
+     << "    for (int y = 0; y < " << (rows() != RowWidth ? "NH" : "N")
+     << "; y++)\n        for (int x = 0; x < N; x++) {\n"
+     << "            if (y < R || y >= " << (rows() != RowWidth ? "NH" : "N") << " - R || x < R || x >= N - R) { out[y][x] = "
      << cast<ConstantInt>(Default)->getZExtValue() << "; continue; }\n"
      << "            unsigned char r = 0;\n            " << Fn << "(";
   for (auto &BI : Inputs)

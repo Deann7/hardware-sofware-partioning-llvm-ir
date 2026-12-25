@@ -1,0 +1,24 @@
+alias_in_place,REJECTED,input and output are the same array (in-place kernel)
+alias_two_inputs,REJECTED,window is gathered from more than one input array
+border_nonzero_constant,REJECTED,border value is not zero
+border_not_written,REJECTED,some output pixels are never written
+border_replicated,REJECTED,more than one non-constant output store
+border_wider_than_radius,REJECTED,computed region is not the interior given by the window radius
+coordinate_in_datapath,REJECTED,hardware slice is empty
+external_call,REJECTED,call
+floating_point,REJECTED,non-integer operand in hardware slice
+gather_data_dependent_position,REJECTED,boundary load offset is not a compile-time constant
+gather_lookup_table,REJECTED,boundary load offset is not a compile-time constant
+histogram,REJECTED,output is not an 8-bit element
+larger_image_than_configured,REJECTED,computed region is not the interior given by the window radius
+multiple_stores_output_and_flag,REJECTED,store to a second output
+multiple_stores_two_outputs,REJECTED,store to a second output
+nonsquare_1x3_border_columns_only,REJECTED,data phi with more than two incoming values
+nonsquare_3x5_border_1x2,REJECTED,unsupported terminator in the traversal
+output_16bit,REJECTED,output is not an 8-bit element
+pixels_16bit,REJECTED,boundary load is not an 8-bit element
+recursive_state,REJECTED,hardware slice is empty
+scalar_parameter,REJECTED,hardware slice is empty
+subsampled_output,REJECTED,computed region is not the interior given by the window radius
+variable_offset,REJECTED,boundary load offset is not a compile-time constant
+variable_offset_per_row,REJECTED,boundary load offset is not a compile-time constant

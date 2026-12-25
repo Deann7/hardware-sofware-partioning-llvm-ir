@@ -7,3 +7,7 @@ hls/prj/
 pass/build/
 kernels/*/gen/verify
 __pycache__/
+vitis_vision/vlib/
+vitis_vision/hls/prj_*/
+hls/work/
+*.log.bak

@@ -1,8 +1,7 @@
 # LLVM IR-level fine-grained HW/SW partitioning for FPGA image kernels
 
 Code, scripts and results for the paper *"Automated Fine-Grained Hardware/Software Partitioning at the LLVM IR
-Level for FPGA Image Kernels: An Evaluation Against Manual, Monolithic, and Streaming HLS Baselines"*
-(D. Saptono, D. N. A. Syahbanna, S. S. Nurhaliza).
+Level for FPGA Image Kernels"* (D. Saptono, D. N. A. Syahbanna, S. S. Nurhaliza, E. Noorsal).
 
 An LLVM 18 pass (`hwsw-partition`) takes an unmodified C loop nest and does the following:
 
@@ -11,6 +10,13 @@ An LLVM 18 pass (`hwsw-partition`) takes an unmodified C loop nest and does the 
 3. Derives each window offset with scalar evolution.
 4. Emits a straight-line Vitis HLS C++ kernel in two forms: per-window (AXI4-Lite) and line-buffer streaming (AXI4-Stream).
 5. Rewrites the host IR to call the kernel.
+
+The line buffers, the window shift register, the AXI4-Stream ports and the border handling of the streaming form come from a
+hand-written template (`common/stencil_stream.inc`); they are not generated from the IR.
+
+**Supported kernels:** one 8-bit input image and one 8-bit output image that do not overlap, every output pixel written once,
+constant window offsets, integer arithmetic, and a zero border as wide as the window radius. The pass refuses other kernels
+with a diagnostic (`hwsw-partition: ...`) and writes no code; `tests/reject/` holds 24 examples.
 
 Four kernels were run through csim, RTL cosim and Vivado place & route on a Zynq-7020 (xc7z020clg484-1) at 100 MHz:
 
@@ -37,6 +43,14 @@ Each kernel was implemented in six variants and compared against manual, monolit
 | `hls/reports/` | Archived csynth, cosim and post-route (`export_impl.rpt`) reports of all 25 designs |
 | `scripts/` | LLVM flow (`partition.sh`, `regen_all.sh`), ARM counts, result collection and figures |
 | `results/` | `summary.csv` (all metrics), `e2e.csv` (time per image), `arm_count.csv`, `figs/` |
+| `kernels_var/` | Pass output for 512×512 and 1920×1080 images and with the optional modes (`_opt`) |
+| `kernels_var/conv5_div17/` | Gaussian 5×5 per-window kernel edited by hand: only the dividend is narrowed to 17 bits (not pass output) |
+| `results/type_test/` | HLS-only test of the declared types (source and csynth reports) |
+| `hls/run_rev.tcl`, `hls/reports_rev/`, `hls/logs_rev/` | Flow, reports and logs of the revision runs (sizes, clocks, random stalls, optional modes) |
+| `tests/` | 24 unsupported kernels, 18 further kernels and 200 random kernels, with the generator and the checker |
+| `vitis_vision/` | Vitis Vision v2023.2 baseline (Sobel, Gaussian 3×3) |
+| `results/placement/` | Site of every placed cell, taken from the routed Vivado checkpoints (used for the floorplan figure) |
+| `results/vivado/` | Vivado RTL schematic (PDF/SVG) and cell list of the generated Sobel kernel |
 
 Kernels (`<k>`): `sobel`, `gauss`, `median`, `conv5`.
 
@@ -64,6 +78,9 @@ Variants:
 All 25 designs are bit-exact in C simulation and RTL co-simulation and meet timing after place and route.
 Area and Fmax for every design are in `results/summary.csv`.
 
+The streaming designs for 512×512 and 1920×1080 images are also bit-exact and meet 10 ns. None of the four 64×64 streaming
+designs meets a 5 ns clock (5.087–5.318 ns after routing). See `results/revision.csv`.
+
 The CPU column is an estimate, not a board measurement: dynamic ARM instruction count (from qemu) × CPI 1–2 at 667 MHz.
 The FPGA times are cosim cycles at 100 MHz. For the per-window designs these are lower bounds, because the ARM-side
 loop overhead is not included.
@@ -72,19 +89,24 @@ loop overhead is not included.
 
 Tools used:
 
-- **WSL (Ubuntu):** `clang-18`, `opt-18`, `llvm-18-dev`, `g++-arm-linux-gnueabihf`, `qemu-user`
+- **Linux or WSL (Ubuntu 24.04):** clang/opt/LLVM 18.1.3 (`clang-18 llvm-18-dev`), GCC 13.3.0 (`g++-arm-linux-gnueabihf`), QEMU 8.2.2 (`qemu-user`)
 - **Windows:** Vitis HLS / Vivado 2023.2
-- **Python:** 3 with `matplotlib`
+- **Python 3** with `matplotlib`
 
-The scripts use absolute paths: `D:/Ayah/Percobaan2` (Windows), `/mnt/d/Ayah/Percobaan2` (WSL) and `E:\Xilinx`.
-If your locations differ, change `ROOT`/`root` in `scripts/*.sh`, `hls/run.tcl` and `hls/*.bat`.
+Two variables describe the installation: `VITIS_INC` (Linux: folder with `ap_int.h`, i.e. `Vitis_HLS/2023.2/include`) and
+`XILINX_ROOT` (Windows: folder that contains `Vivado` and `Vitis_HLS`). Steps 1 and 2 need no Vivado run and no board.
 
 ```bash
 # 1. Build the pass and run the LLVM flow for all kernels (WSL).
 #    Each kernel prints "PASS: 0 mismatches over 8 images".
 bash scripts/regen_all.sh
-# 2. ARM instruction counts (WSL) -> results/arm_count.csv
+#    Test suite of the pass, about five minutes -> results/tests_*.csv
+bash tests/run_all.sh
+#    512x512, 1920x1080 and optional-mode versions -> kernels_var/
+bash scripts/partition_variants.sh
+# 2. ARM instruction counts (WSL) -> results/arm_count.csv, results/arm_count_sizes.csv
 bash scripts/arm_count.sh
+bash scripts/arm_count_sizes.sh
 ```
 
 ```bat
@@ -93,6 +115,9 @@ rem    One design:
 hls\run.bat sobel gen csim+csynth+cosim+impl
 rem    All designs (one at a time, each P&R needs several GB of RAM):
 hls\runall.bat
+rem    Revision runs (sizes, clocks, stalls, optional modes), two at a time -> hls\reports_rev, results\revision.csv
+python scripts\run_revision.py 2
+python scripts\collect_rev.py
 ```
 
 ```bash
@@ -101,6 +126,36 @@ hls\runall.bat
 python scripts/collect.py
 python scripts/e2e.py
 python scripts/figs.py
+python scripts/fig_results.py
+```
+
+```bat
+rem 5. Vivado figures. These need the full projects in hls/prj (Windows, run from the repository root).
+rem    Writes results/placement/*.csv
+vivado -mode batch -source scripts/vivado_placement.tcl -tclargs sobel_gen sobel_manual sobel_gen_stream sobel_mono_pipe conv5_gen
+rem    Writes results/vivado/sobel_gen_rtl.pdf
+vivado -mode batch -source scripts/vivado_schematic.tcl -tclargs sobel_gen sobel_hw_gen
+rem    Needs pymupdf and Pillow. Writes results/figs/fig4_floorplan.png and fig5_rtl_schematic.png
+python scripts/vivado_figs.py
 ```
 
 Full Vitis projects (`hls/prj/`, about 1.3 GB) are not included. `hls/runall.bat` regenerates them.
+
+## Test inputs
+
+- C simulation and RTL co-simulation of the 25 designs: three 64×64 images (random, gradient, checkerboard with noise), `common/tb.cpp`.
+- Host check of the rewritten IR: eight images, `common/verify.cpp`.
+- Test suite: constant, checkerboard, impulse, edge, ramp and random images, 1,000 per kernel (50 per random kernel), `tests/check.cpp`.
+
+## Options of the pass
+
+| Option | Meaning |
+|---|---|
+| `-hwsw-kernel`, `-hwsw-out-dir` | Kernel name and output folder |
+| `-hwsw-row-width`, `-hwsw-rows` | Image width and height |
+| `-hwsw-narrow` | Narrow values by constant-range analysis (off by default) |
+| `-hwsw-share-cmp` | Derive min and max of the same pair from one comparator (off by default) |
+
+## License
+
+MIT, see `LICENSE`. The Xilinx tools and the Vitis Vision library have their own licenses and are not included.

@@ -1,0 +1,265 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Wed Dec 23 17:58:38 +0700 2026
+    * Version:         2023.2 (Build 4023990 on Oct 11 2023)
+    * Project:         gauss_gen_stream_200MHz
+    * Solution:        solution1 (Vivado IP Flow Target)
+    * Product family:  zynq
+    * Target device:   xc7z020-clg484-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  5 ns
+    * C-Synthesis target clock:    5 ns
+    * C-Synthesis uncertainty:     27%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  default
+    * config_export -vivado_phys_opt:       none
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              221
+FF:               304
+DSP:              0
+BRAM:             0
+URAM:             0
+SRL:              1
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was NOT met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 5.000       |
+| Post-Synthesis | 6.370       |
+| Post-Route     | 5.200       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++----------------------------------+-----+-----+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                             | LUT | FF  | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++----------------------------------+-----+-----+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                             | 221 | 304 |     |      |      |     |        |      |         |          |        |
+|   (inst)                         | 51  | 214 |     |      |      |     |        |      |         |          |        |
+|   control_s_axi_U                | 66  | 27  |     |      |      |     |        |      |         |          |        |
+|   flow_control_loop_pipe_U       | 28  | 1   |     |      |      |     |        |      |         |          |        |
+|   lb_1_U                         | 16  | 8   |     |      |      |     |        |      |         |          |        |
+|   lb_U                           | 17  | 8   |     |      |      |     |        |      |         |          |        |
+|   regslice_both_in_r_V_data_V_U  | 7   | 20  |     |      |      |     |        |      |         |          |        |
+|   regslice_both_out_r_V_data_V_U | 31  | 20  |     |      |      |     |        |      |         |          |        |
+|   regslice_both_out_r_V_last_V_U | 6   | 6   |     |      |      |     |        |      |         |          |        |
++----------------------------------+-----+-----+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 0.42%  | OK     |
+| FD                                                        | 50%       | 0.29%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 0.14%  | OK     |
+| MUXF7                                                     | 15%       | 0.00%  | OK     |
+| DSP                                                       | 80%       | 0.00%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 0.00%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 0.00%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 998       | 18     | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.90   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was NOT met
++--------+--------+---------------------------------------------+----------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path   |  SLACK | STARTPOINT PIN                              | ENDPOINT PIN                     | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|        |        |                                             |                                  |              |            |                |          DELAY |        DELAY |
++--------+--------+---------------------------------------------+----------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1  | -0.200 | flow_control_loop_pipe_U/ap_loop_init_reg/C | lb_1_U/ram_reg_0_63_3_5/RAMA/WE  |            5 |        131 |          4.588 |          1.076 |        3.512 |
+| Path2  | -0.200 | flow_control_loop_pipe_U/ap_loop_init_reg/C | lb_1_U/ram_reg_0_63_3_5/RAMB/WE  |            5 |        131 |          4.588 |          1.076 |        3.512 |
+| Path3  | -0.200 | flow_control_loop_pipe_U/ap_loop_init_reg/C | lb_1_U/ram_reg_0_63_3_5/RAMC/WE  |            5 |        131 |          4.588 |          1.076 |        3.512 |
+| Path4  | -0.200 | flow_control_loop_pipe_U/ap_loop_init_reg/C | lb_1_U/ram_reg_0_63_3_5/RAMD/WE  |            5 |        131 |          4.588 |          1.076 |        3.512 |
+| Path5  | -0.154 | colv_7_reg_238_reg[2]/C                     | add_ln40_reg_792_reg[11]/D       |            6 |          2 |          4.920 |          2.506 |        2.414 |
+| Path6  | -0.083 | flow_control_loop_pipe_U/ap_loop_init_reg/C | indvar_flatten_fu_126_reg[10]/CE |            5 |        131 |          4.794 |          1.076 |        3.718 |
+| Path7  | -0.083 | flow_control_loop_pipe_U/ap_loop_init_reg/C | indvar_flatten_fu_126_reg[11]/CE |            5 |        131 |          4.794 |          1.076 |        3.718 |
+| Path8  | -0.083 | flow_control_loop_pipe_U/ap_loop_init_reg/C | indvar_flatten_fu_126_reg[12]/CE |            5 |        131 |          4.794 |          1.076 |        3.718 |
+| Path9  | -0.083 | flow_control_loop_pipe_U/ap_loop_init_reg/C | indvar_flatten_fu_126_reg[9]/CE  |            5 |        131 |          4.794 |          1.076 |        3.718 |
+| Path10 | -0.081 | flow_control_loop_pipe_U/ap_loop_init_reg/C | lb_1_U/ram_reg_0_63_0_2/RAMA/WE  |            5 |        131 |          4.469 |          1.076 |        3.393 |
++--------+--------+---------------------------------------------+----------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +-------------------------------------------+----------------------+
+    | Path1 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/ram_reg_0_63_0_2_i_4      | LUT.others.LUT4      |
+    | lb_1_U/ram_reg_0_63_3_5/RAMA              | DMEM.dram.RAM64M     |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path2 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/ram_reg_0_63_0_2_i_4      | LUT.others.LUT4      |
+    | lb_1_U/ram_reg_0_63_3_5/RAMB              | DMEM.dram.RAM64M     |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path3 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/ram_reg_0_63_0_2_i_4      | LUT.others.LUT4      |
+    | lb_1_U/ram_reg_0_63_3_5/RAMC              | DMEM.dram.RAM64M     |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path4 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/ram_reg_0_63_0_2_i_4      | LUT.others.LUT4      |
+    | lb_1_U/ram_reg_0_63_3_5/RAMD              | DMEM.dram.RAM64M     |
+    +-------------------------------------------+----------------------+
+
+    +------------------------------+----------------------+
+    | Path5 Cells                  | Primitive Type       |
+    +------------------------------+----------------------+
+    | colv_7_reg_238_reg[2]        | FLOP_LATCH.flop.FDRE |
+    | add_ln40_reg_792[7]_i_7      | LUT.others.LUT3      |
+    | add_ln40_reg_792[7]_i_10     | LUT.others.LUT4      |
+    | add_ln40_reg_792_reg[7]_i_2  | CARRY.others.CARRY4  |
+    | add_ln40_reg_792_reg[11]_i_3 | CARRY.others.CARRY4  |
+    | add_ln40_reg_792_reg[11]_i_2 | CARRY.others.CARRY4  |
+    | add_ln40_reg_792_reg[11]_i_1 | CARRY.others.CARRY4  |
+    | add_ln40_reg_792_reg[11]     | FLOP_LATCH.flop.FDRE |
+    +------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path6 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[4]_i_1           | LUT.others.LUT4      |
+    | indvar_flatten_fu_126_reg[10]             | FLOP_LATCH.flop.FDRE |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path7 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[4]_i_1           | LUT.others.LUT4      |
+    | indvar_flatten_fu_126_reg[11]             | FLOP_LATCH.flop.FDRE |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path8 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[4]_i_1           | LUT.others.LUT4      |
+    | indvar_flatten_fu_126_reg[12]             | FLOP_LATCH.flop.FDRE |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path9 Cells                               | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[4]_i_1           | LUT.others.LUT4      |
+    | indvar_flatten_fu_126_reg[9]              | FLOP_LATCH.flop.FDRE |
+    +-------------------------------------------+----------------------+
+
+    +-------------------------------------------+----------------------+
+    | Path10 Cells                              | Primitive Type       |
+    +-------------------------------------------+----------------------+
+    | flow_control_loop_pipe_U/ap_loop_init_reg | FLOP_LATCH.flop.FDRE |
+    | control_s_axi_U/r_fu_122[4]_i_4           | LUT.others.LUT4      |
+    | control_s_axi_U/r_fu_122[4]_i_3           | LUT.others.LUT6      |
+    | control_s_axi_U/r_fu_122[6]_i_2           | LUT.others.LUT6      |
+    | control_s_axi_U/B_V_data_1_state[0]_i_2   | LUT.others.LUT6      |
+    | control_s_axi_U/ram_reg_0_63_0_2_i_4      | LUT.others.LUT4      |
+    | lb_1_U/ram_reg_0_63_0_2/RAMA              | DMEM.dram.RAM64M     |
+    +-------------------------------------------+----------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+----------------------------------------------------------------------+
+| Report Type              | Report Location                                                      |
++--------------------------+----------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/gauss_stream_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/gauss_stream_failfast_routed.rpt                 |
+| status                   | impl/verilog/report/gauss_stream_status_routed.rpt                   |
+| timing                   | impl/verilog/report/gauss_stream_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/gauss_stream_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/gauss_stream_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/gauss_stream_utilization_hierarchical_routed.rpt |
++--------------------------+----------------------------------------------------------------------+
+
+

@@ -8,7 +8,7 @@
 
 source E:/Xilinx/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running 'E:/Xilinx/Vitis_HLS/2023.2/bin/unwrapped/win64.o/vitis_hls.exe'
-INFO: [HLS 200-10] For user 'ASUS' on host 'desktop-4rn3nah' (Windows NT_amd64 version 6.2) on Tue Oct 27 09:30:47 +0700 2026
+INFO: [HLS 200-10] For user 'user' on host 'host' (Windows NT_amd64 version 6.2) on Tue Oct 27 09:30:47 +0700 2026
 INFO: [HLS 200-10] In directory 'D:/Ayah/Percobaan2/hls'
 INFO: [HLS 200-2053] The vitis_hls executable is being deprecated. Consider using vitis-run --mode hls --tcl
 Sourcing Tcl script 'run.tcl'
@@ -505,8 +505,8 @@ Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memor
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'bd_0_wrapper' [d:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/hdl/bd_0_wrapper.v:13]
 INFO: [Synth 8-6157] synthesizing module 'bd_0' [d:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/synth/bd_0.v:13]
-INFO: [Synth 8-6157] synthesizing module 'bd_0_hls_inst_0' [D:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.runs/synth_1/.Xil/Vivado-18104-DESKTOP-4RN3NAH/realtime/bd_0_hls_inst_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'bd_0_hls_inst_0' (0#1) [D:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.runs/synth_1/.Xil/Vivado-18104-DESKTOP-4RN3NAH/realtime/bd_0_hls_inst_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_0_hls_inst_0' [D:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.runs/synth_1/.Xil/Vivado-18104-host/realtime/bd_0_hls_inst_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'bd_0_hls_inst_0' (0#1) [D:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.runs/synth_1/.Xil/Vivado-18104-host/realtime/bd_0_hls_inst_0_stub.v:6]
 INFO: [Synth 8-6155] done synthesizing module 'bd_0' (0#1) [d:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/synth/bd_0.v:13]
 INFO: [Synth 8-6155] done synthesizing module 'bd_0_wrapper' (0#1) [d:/Ayah/Percobaan2/hls/prj/conv5_mono_pipe/solution1/impl/verilog/project.gen/sources_1/bd/bd_0/hdl/bd_0_wrapper.v:13]
 ---------------------------------------------------------------------------------

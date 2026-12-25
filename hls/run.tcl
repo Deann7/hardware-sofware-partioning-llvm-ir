@@ -2,7 +2,7 @@
 #   kernel : sobel | gauss | median | conv5
 #   variant: mono | mono_pipe | orig | manual | gen | stream | gen_stream
 #   steps  : plus-separated list of csim,csynth,cosim,impl
-set root    "D:/Ayah/Percobaan2"
+set root    [file dirname [file dirname [file normalize [info script]]]]
 set kernel  [lindex $argv end-2]
 set variant [lindex $argv end-1]
 set steps   [split [lindex $argv end] "+"]

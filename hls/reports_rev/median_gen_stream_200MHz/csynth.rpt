@@ -1,0 +1,132 @@
+
+
+================================================================
+== Synthesis Summary Report of 'median_stream'
+================================================================
++ General Information: 
+    * Date:           Wed Dec 23 17:59:12 2026
+    * Version:        2023.2 (Build 4023990 on Oct 11 2023)
+    * Project:        median_gen_stream_200MHz
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg484-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +-----------------+--------+-------+---------+-----------+----------+---------+------+----------+------+----+-----------+-----------+-----+
+    |     Modules     |  Issue |       | Latency |  Latency  | Iteration|         | Trip |          |      |    |           |           |     |
+    |     & Loops     |  Type  | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined| BRAM | DSP|     FF    |    LUT    | URAM|
+    +-----------------+--------+-------+---------+-----------+----------+---------+------+----------+------+----+-----------+-----------+-----+
+    |+ median_stream  |  Timing|  -4.26|     4235|  3.349e+04|         -|     4236|     -|        no|     -|   -|  935 (~0%)|  1822 (3%)|    -|
+    | o ROW_COL       |       -|   3.65|     4233|  3.348e+04|        10|        1|  4225|       yes|     -|   -|          -|          -|    -|
+    +-----------------+--------+-------+---------+-----------+----------+---------+------+----------+------+----+-----------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++---------------+------------+---------------+
+| Interface     | Data Width | Address Width |
++---------------+------------+---------------+
+| s_axi_control | 32         | 4             |
++---------------+------------+---------------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
++---------------+----------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* AXIS
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+| Interface | Direction | Register Mode | TDATA | TKEEP | TLAST | TREADY | TSTRB | TVALID |
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+| in_r      | in        | both          | 8     | 1     | 1     | 1      | 1     | 1      |
+| out_r     | out       | both          | 8     | 1     | 1     | 1      | 1     | 1      |
++-----------+-----------+---------------+-------+-------+-------+--------+-------+--------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------------------------------------------------+
+| Argument | Direction | Datatype                                               |
++----------+-----------+--------------------------------------------------------+
+| in       | in        | stream<hls::axis<ap_uint<8>, 0, 0, 0, '8', false>, 0>& |
+| out      | out       | stream<hls::axis<ap_uint<8>, 0, 0, 0, '8', false>, 0>& |
++----------+-----------+--------------------------------------------------------+
+
+* SW-to-HW Mapping
++----------+--------------+-----------+
+| Argument | HW Interface | HW Type   |
++----------+--------------+-----------+
+| in       | in_r         | interface |
+| out      | out_r        | interface |
++----------+--------------+-----------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------+-----+--------+------------+-----+--------+---------+
+| Name                   | DSP | Pragma | Variable   | Op  | Impl   | Latency |
++------------------------+-----+--------+------------+-----+--------+---------+
+| + median_stream        | 0   |        |            |     |        |         |
+|   add_ln26_fu_274_p2   |     |        | add_ln26   | add | fabric | 0       |
+|   add_ln26_1_fu_300_p2 |     |        | add_ln26_1 | add | fabric | 0       |
+|   y_fu_369_p2          |     |        | y          | add | fabric | 0       |
+|   add_ln47_fu_388_p2   |     |        | add_ln47   | add | fabric | 0       |
+|   add_ln28_fu_340_p2   |     |        | add_ln28   | add | fabric | 0       |
++------------------------+-----+--------+------------+-----+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+---------------+-----------+------+------+--------+----------+------+---------+------------------+
+| Name              | Usage         | Type      | BRAM | URAM | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                   |               |           |      |      |        |          |      |         | Banks            |
++-------------------+---------------+-----------+------+------+--------+----------+------+---------+------------------+
+| + median_stream   |               |           | 0    | 0    |        |          |      |         |                  |
+|   control_s_axi_U | interface     | s_axilite |      |      |        |          |      |         |                  |
+|   lb_U            | ram_s2p array |           |      |      |        | lb       | auto | 1       | 8, 64, 1         |
+|   lb_1_U          | ram_s2p array |           |      |      |        | lb_1     | auto | 1       | 8, 64, 1         |
++-------------------+---------------+-----------+------+------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+--------------------------------------+-----------------------------------------------------------------------------------------+
+| Type            | Options                              | Location                                                                                |
++-----------------+--------------------------------------+-----------------------------------------------------------------------------------------+
+| interface       | axis port=in                         | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:17 in median_stream, in     |
+| interface       | axis port=out                        | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:18 in median_stream, out    |
+| interface       | s_axilite port=return bundle=control | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:19 in median_stream, return |
+| array_partition | variable=lb complete dim=1           | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:21 in median_stream, lb     |
+| array_partition | variable=win complete dim=0          | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:23 in median_stream, win    |
+| pipeline        | II=1                                 | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:29 in median_stream         |
+| array_partition | variable=colv complete               | D:/Ayah/Percobaan4-RevisiReviewer/common/stencil_stream.inc:31 in median_stream, colv   |
+| inline          |                                      | D:/Ayah/Percobaan4-RevisiReviewer/kernels/median/gen/stream.cpp:9 in kop                |
++-----------------+--------------------------------------+-----------------------------------------------------------------------------------------+
+
+

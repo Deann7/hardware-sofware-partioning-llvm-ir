@@ -1,0 +1,1 @@
+void f(unsigned char input[64][64], unsigned char output[64][64]) { for (int y = 0; y < 64; y += 2) for (int x = 0; x < 64; x += 2) { if (y < 2 || y >= 62 || x < 2 || x >= 62) { output[y][x] = 0; continue; } output[y][x] = (input[y][x-1] + input[y][x+1]) >> 1; } }

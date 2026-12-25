@@ -1,0 +1,4 @@
+design,label,LUT,FF,DSP,BRAM,post_route_ns,cosim_total_cycles,frames,cycles_per_image,us_per_image_100MHz,Mpixel_per_s
+sobel,Sobel (xf::cv::Sobel + magnitude stage),547,655,0,3,6.143,38464,8,4808.0,48.08,85.2
+gauss3fix,"Gaussian 3x3, fixed coefficients (xfGaussianFilter3x3)",380,458,0,3,6.051,38454,8,4806.8,48.07,85.2
+gauss3,"Gaussian 3x3, GaussianBlur (weights from sigma)",3102,3060,21,3,9.104,45809,8,5726.1,57.26,71.5
